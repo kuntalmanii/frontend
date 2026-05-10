@@ -1,26 +1,138 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --font-mono: var(--font-jetbrains-mono), 'Courier New', monospace;
+  --neon-cyan: #00f5ff;
+  --neon-cyan-dim: rgba(0, 245, 255, 0.15);
+  --neon-cyan-border: rgba(0, 245, 255, 0.25);
+  --grid-color: rgba(255, 255, 255, 0.03);
+  --bg-primary: #0a0a0c;
+  --bg-card: rgba(10, 14, 18, 0.85);
+  --bg-sidebar: rgba(6, 9, 12, 0.95);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --text-primary: #e2e8f0;
+  --text-muted: #4a5568;
+  --text-dim: #2d3748;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+}
+
+/* Grid overlay */
+.grid-bg {
+  background-image:
+    linear-gradient(var(--grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Neon glow effects */
+.neon-text {
+  color: var(--neon-cyan);
+  text-shadow: 0 0 8px rgba(0, 245, 255, 0.8), 0 0 20px rgba(0, 245, 255, 0.4);
+}
+
+.neon-border {
+  border-color: var(--neon-cyan-border);
+  box-shadow: 0 0 15px var(--neon-cyan-dim), inset 0 0 15px rgba(0, 245, 255, 0.02);
+}
+
+.neon-glow-hover {
+  transition: all 0.2s ease;
+}
+.neon-glow-hover:hover {
+  color: var(--neon-cyan) !important;
+  filter: drop-shadow(0 0 8px rgba(0, 245, 255, 0.9));
+}
+
+/* Sidebar icon glow */
+.sidebar-icon {
+  color: #2d3748;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+.sidebar-icon:hover, .sidebar-icon.active {
+  color: var(--neon-cyan);
+  filter: drop-shadow(0 0 10px rgba(0, 245, 255, 1));
+}
+
+/* Scanline animation */
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+.scanline::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(transparent, rgba(0, 245, 255, 0.05), transparent);
+  animation: scanline 8s linear infinite;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Blinking cursor */
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.cursor-blink::after {
+  content: '█';
+  animation: blink 1s step-end infinite;
+  color: var(--neon-cyan);
+  font-size: 0.6em;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0, 245, 255, 0.2); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0, 245, 255, 0.5); }
+
+/* Pulse animation */
+@keyframes pulse-cyan {
+  0%, 100% { box-shadow: 0 0 4px rgba(0,245,255,0.4); }
+  50% { box-shadow: 0 0 12px rgba(0,245,255,0.9), 0 0 24px rgba(0,245,255,0.3); }
+}
+.pulse-active {
+  animation: pulse-cyan 2s ease-in-out infinite;
+}
+
+/* Red alert pulse */
+@keyframes pulse-red {
+  0%, 100% { box-shadow: 0 0 4px rgba(255,50,50,0.4); }
+  50% { box-shadow: 0 0 12px rgba(255,50,50,0.9), 0 0 24px rgba(255,50,50,0.3); }
+}
+.pulse-alert {
+  animation: pulse-red 1.5s ease-in-out infinite;
+}
+
+/* Card glassmorphism */
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Terminal text animation */
+@keyframes typewriter {
+  from { width: 0; }
+  to { width: 100%; }
 }
